@@ -6,39 +6,38 @@
 
 ---
 
-## ۱) این پوشه را کجا بگذاریم؟
+## ۱) این بخش کجاست؟
 
-این پوشه کاملاً مستقل است و هیچ مرحله‌ی build ندارد. برای انتشار روی دامنه‌ی مدرسه:
+این پوشه در مسیر `static/class1/` مخزن `drhafezi-school` قرار دارد. هوگو هر فایلی را که در `static/` باشد بدون تغییر به ریشه‌ی سایت منتقل می‌کند، پس این بخش روی این نشانی منتشر می‌شود:
 
+**https://www.drhafezi-school.ir/class1/**
+
+- انتشار با همان روند معمول مخزن انجام می‌شود (کامیت روی `main` → ساخت خودکار Hugo روی Cloudflare Pages).
+- همه‌ی لینک‌ها **نسبی** هستند (`assets/...`، `words.html`)، بنابراین بخش کلاس اول به قالب سایت وابسته نیست و اگر مسیرش عوض شود هم کار می‌کند.
+- اگر بخواهید از منوی اصلی سایت به آن لینک بدهید، کافی است در `hugo.toml` یک آیتم به `[[menu.main]]` اضافه شود:
+
+```toml
+[[menu.main]]
+  identifier = "class1"
+  name = "کلاس اول"
+  url = "/class1/"
+  weight = 22
 ```
-public_html/
-├── ... (فایل‌های سایت اصلی drhafezi)
-└── class1/            ← محتوای همین پوشه را اینجا کپی کنید
-    ├── index.html
-    ├── letters.html
-    ├── words.html
-    ├── sentences.html
-    ├── passages.html
-    ├── progress.html
-    ├── about.html
-    └── assets/
-```
-
-نتیجه: `https://www.drhafezi-school.ir/class1/`
-
-> همه‌ی لینک‌ها **نسبی** هستند (`assets/...`، `words.html`)، بنابراین سایت هم در ریشه‌ی دامنه و هم در زیرپوشه‌ی `/class1` درست کار می‌کند. فایل‌ها را مستقیم در `public_html` نریزید تا با سایت اصلی قاطی نشود.
 
 ### اجرای محلی (برای دیدن و ویرایش)
 
 ```bash
-cd class1
-python3 -m http.server 8000
-# سپس در مرورگر: http://localhost:8000
+# در ریشه‌ی مخزن drhafezi-school
+hugo server
+# سپس: http://localhost:1313/class1/
 ```
 
-باز کردن `index.html` با دوبار کلیک هم کار می‌کند، اما اجرای سرور مطمئن‌تر است.
+یا بدون هوگو، فقط همین پوشه را سرو کنید:
 
----
+```bash
+cd static/class1 && python3 -m http.server 8000
+# سپس: http://localhost:8000
+```
 
 ## ۲) صفحه‌ها
 
@@ -98,7 +97,7 @@ python3 -m http.server 8000
 ## ساختار فایل‌ها
 
 ```
-class1/
+static/class1/
 ├── index.html
 ├── letters.html
 ├── words.html
